@@ -11,7 +11,7 @@ window.BOARD_CONFIG = {
 
   // 보드 상단 제목
   TITLE: "모두학교 크리스마스 소원 보드",
-  SUBTITLE: "선생님들의 반짝이는 순간과 소원을 모았어요",
+  SUBTITLE: "모두가 반짝이는 순간과 소원을 모았어요",
 
   // 사진 한 장이 머무는 시간(초)
   SLIDE_SECONDS: 9,
