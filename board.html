@@ -321,7 +321,7 @@
 
 <script>
 (() => {
-  const C = Object.assign({ TITLE: "", SUBTITLE: "", SLIDE_SECONDS: 9, REFRESH_SECONDS: 30, UPLOAD_URL: "" }, window.BOARD_CONFIG || {});
+  const C = Object.assign({ TITLE: "", SUBTITLE: "", SLIDE_SECONDS: 9, REFRESH_SECONDS: 10, UPLOAD_URL: "" }, window.BOARD_CONFIG || {});
   const $ = (id) => document.getElementById(id);
 
   /* ---------- 화면 맞춤 ---------- */
@@ -450,8 +450,9 @@
     $("count").textContent = list.length;
     const alive = new Set(list.map((x) => x.id));
     queue = queue.filter((id) => alive.has(id));
-    if (first) { queue = DEMO ? list.map((x) => x.id) : shuffle(list.map((x) => x.id)); first = false; }
-    else fresh.reverse().forEach((x) => queue.unshift(x.id)); // 새로 올라온 사진은 바로 다음 차례
+    if (first) { queue = DEMO ? list.map((x) => x.id) : shuffle(list.map((x) => x.id)); first = false; return 0; }
+    fresh.reverse().forEach((x) => queue.unshift(x.id)); // 새로 올라온 사진은 바로 다음 차례
+    return fresh.length;
   }
 
   /* ---------- 슬라이드 ---------- */
@@ -495,10 +496,16 @@
   }
 
   (async () => {
+    let timer;
+    const startTimer = () => { clearInterval(timer); timer = setInterval(next, C.SLIDE_SECONDS * 1000); };
     await refresh();
     await next();
-    setInterval(next, C.SLIDE_SECONDS * 1000);
-    setInterval(refresh, C.REFRESH_SECONDS * 1000);
+    startTimer();
+    // 새 소원이 들어오면 기다리지 않고 바로 액자에 띄움
+    setInterval(async () => {
+      const n = await refresh();
+      if (n > 0) { await next(); startTimer(); }
+    }, C.REFRESH_SECONDS * 1000);
   })();
 })();
 </script>

@@ -17,7 +17,7 @@ window.BOARD_CONFIG = {
   SLIDE_SECONDS: 9,
 
   // 새 사진이 올라왔는지 확인하는 간격(초)
-  REFRESH_SECONDS: 30,
+  REFRESH_SECONDS: 10,
 
   // 보드 오른쪽 아래 QR 코드가 가리킬 업로드 페이지 주소
   // 비워두면 같은 폴더의 upload.html 로 자동 설정돼요.
