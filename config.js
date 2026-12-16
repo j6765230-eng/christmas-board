@@ -3,11 +3,11 @@
 // =========================================================
 window.BOARD_CONFIG = {
   // 예: "https://abcdefghijk.supabase.co"
-  SUPABASE_URL: "",
+  SUPABASE_URL: "https://nnhkthfjaxdriwpwuaav.supabase.co",
 
   // Publishable key (sb_publishable_...) 또는 anon public key
   // ※ 이 키는 공개돼도 괜찮도록 설계된 키예요. (service_role / secret 키는 절대 넣지 마세요!)
-  SUPABASE_KEY: "",
+  SUPABASE_KEY: "sb_publishable_kTQqB4owWe3bJP8dX7bTiw_daySiSEb",
 
   // 보드 상단 제목
   TITLE: "모두학교 크리스마스 소원 보드",
